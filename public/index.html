@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngeli Cyber - Professional Cyber Services in Nairobi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0052cc;
+            --secondary: #ff6b35;
+            --accent: #00d9ff;
+            --dark: #0a0e27;
+            --dark-light: #1a1f3a;
+            --text: #e8eaf0;
+            --text-dim: #a0a5b8;
+            --success: #00e676;
+            --error: #ff3d71;
+            --card-bg: #13182e;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cart-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--secondary);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .cart-count.active {
+            display: flex;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 5rem 2rem 3rem;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.15), transparent);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            backdrop-filter: blur(10px);
+        }
+
+        .badge strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.2);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .service-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .add-to-cart:active {
+            transform: translateY(0);
+        }
+
+        /* Quantity Selector */
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-selector label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            background: var(--dark-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            background: var(--dark-light);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            background: var(--dark-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-info p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-price {
+            text-align: right;
+        }
+
+        .cart-item-price .price {
+            font-size: 1.3rem;
+        }
+
+        .remove-item {
+            background: var(--error);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .cart-total {
+            background: var(--dark-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-total-row.final {
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .cart-total-row.final .price {
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--dark-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.4);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading .btn-text {
+            display: none;
+        }
+
+        .loading .spinner {
+            display: block;
+        }
+
+        .message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .message.success {
+            background: rgba(0, 230, 118, 0.15);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .message.error {
+            background: rgba(255, 61, 113, 0.15);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+
+        .message.active {
+            display: block;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-dim);
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: var(--text-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">NGELI CYBER</div>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <button class="cart-btn" onclick="openCart()">
+                    🛒 Cart
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Professional <span>Cyber Services</span><br>at Your Fingertips</h1>
+            <p>Fast, reliable, and affordable printing, typing, scanning, and more in Nairobi</p>
+            <div class="hero-badges">
+                <div class="badge"><strong>24/7</strong> Available</div>
+                <div class="badge"><strong>Fast</strong> Turnaround</div>
+                <div class="badge"><strong>Secure</strong> Payment</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <p>Select services, add to cart, and pay securely with M-Pesa</p>
+        </div>
+        <div class="services-grid">
+            <!-- Printing Service -->
+            <div class="service-card">
+                <div class="service-icon">🖨️</div>
+                <h3>Document Printing</h3>
+                <p>High-quality black & white and color printing. A4, A3, and custom sizes available.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 10</div>
+                        <div class="price-label">per page (B/W)</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Pages:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="1000">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Document Printing (B/W)', 10, this)">Add to Cart</button>
+            </div>
+
+            <!-- Color Printing -->
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Color Printing</h3>
+                <p>Vibrant color prints perfect for presentations, posters, and marketing materials.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 50</div>
+                        <div class="price-label">per page</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Pages:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="500">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Color Printing', 50, this)">Add to Cart</button>
+            </div>
+
+            <!-- Photocopying -->
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>Photocopying</h3>
+                <p>Fast and affordable photocopying services. ID copies, documents, and more.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 5</div>
+                        <div class="price-label">per copy</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Copies:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="1000">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Photocopying', 5, this)">Add to Cart</button>
+            </div>
+
+            <!-- Scanning -->
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Document Scanning</h3>
+                <p>Professional scanning services. Get digital copies sent to your email.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 20</div>
+                        <div class="price-label">per page</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Pages:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="500">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Document Scanning', 20, this)">Add to Cart</button>
+            </div>
+
+            <!-- Typing Services -->
+            <div class="service-card">
+                <div class="service-icon">⌨️</div>
+                <h3>Typing Services</h3>
+                <p>Professional document typing. CVs, letters, forms, and academic papers.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 50</div>
+                        <div class="price-label">per page</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Pages:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="100">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Typing Services', 50, this)">Add to Cart</button>
+            </div>
+
+            <!-- Lamination -->
+            <div class="service-card">
+                <div class="service-icon">🎫</div>
+                <h3>Lamination</h3>
+                <p>Protect your important documents with professional lamination services.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 30</div>
+                        <div class="price-label">per page (A4)</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Pages:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="100">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Lamination (A4)', 30, this)">Add to Cart</button>
+            </div>
+
+            <!-- Binding -->
+            <div class="service-card">
+                <div class="service-icon">📚</div>
+                <h3>Spiral Binding</h3>
+                <p>Professional binding for reports, proposals, and academic documents.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 150</div>
+                        <div class="price-label">per document</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Documents:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="50">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Spiral Binding', 150, this)">Add to Cart</button>
+            </div>
+
+            <!-- Internet Services -->
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Internet Services</h3>
+                <p>High-speed internet access for browsing, downloads, and research.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 50</div>
+                        <div class="price-label">per hour</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>Hours:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="12">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Internet Services (1 hour)', 50, this)">Add to Cart</button>
+            </div>
+
+            <!-- CV Writing -->
+            <div class="service-card">
+                <div class="service-icon">📝</div>
+                <h3>CV Writing</h3>
+                <p>Professional CV/Resume writing and formatting services by experts.</p>
+                <div class="service-price">
+                    <div>
+                        <div class="price">KES 500</div>
+                        <div class="price-label">per CV</div>
+                    </div>
+                </div>
+                <div class="quantity-selector">
+                    <label>CVs:</label>
+                    <div class="quantity-controls">
+                        <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                        <input type="number" class="qty-input" value="1" min="1" max="10">
+                        <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('CV Writing', 500, this)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" onclick="closeCart()">✕</button>
+            </div>
+            <div id="cartContent">
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <p>Your cart is empty</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ngeli Cyber</h3>
+                <p>Your trusted partner for all cyber cafe services in Nairobi. Professional, fast, and reliable.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li>Printing & Photocopying</li>
+                    <li>Scanning & Typing</li>
+                    <li>Lamination & Binding</li>
+                    <li>Internet Access</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📍 Nairobi, Kenya</p>
+                <p>📞 +254 712 345 678</p>
+                <p>✉️ info@ngelicyber.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ngeli Cyber. All rights reserved. | Secure payments via PayHero & M-Pesa</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function updateQty(btn, change) {
+            const input = btn.parentElement.querySelector('.qty-input');
+            let value = parseInt(input.value) || 1;
+            value = Math.max(parseInt(input.min), value + change);
+            value = Math.min(parseInt(input.max), value);
+            input.value = value;
+        }
+
+        function addToCart(serviceName, pricePerUnit, btn) {
+            const card = btn.closest('.service-card');
+            const qtyInput = card.querySelector('.qty-input');
+            const quantity = parseInt(qtyInput.value) || 1;
+            const totalPrice = pricePerUnit * quantity;
+
+            cart.push({
+                name: serviceName,
+                quantity: quantity,
+                pricePerUnit: pricePerUnit,
+                totalPrice: totalPrice
+            });
+
+            updateCartDisplay();
+            
+            // Visual feedback
+            btn.textContent = '✓ Added!';
+            btn.style.background = 'var(--success)';
+            setTimeout(() => {
+                btn.textContent = 'Add to Cart';
+                btn.style.background = '';
+            }, 1500);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartContent = document.getElementById('cartContent');
+            
+            if (cart.length === 0) {
+                cartCount.classList.remove('active');
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartCount.textContent = cart.length;
+            cartCount.classList.add('active');
+
+            const total = cart.reduce((sum, item) => sum + item.totalPrice, 0);
+
+            let cartHTML = '<div class="cart-items">';
+            cart.forEach((item, index) => {
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.quantity} × KES ${item.pricePerUnit}</p>
+                            <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                        <div class="cart-item-price">
+                            <div class="price">KES ${item.totalPrice}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            cartHTML += '</div>';
+
+            cartHTML += `
+                <div class="cart-total">
+                    <div class="cart-total-row final">
+                        <strong>Total Amount:</strong>
+                        <div class="price">KES ${total}</div>
+                    </div>
+                </div>
+
+                <form id="checkoutForm" onsubmit="processPayment(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number (M-Pesa)</label>
+                        <input type="tel" name="phone" placeholder="254712345678" pattern="254[0-9]{9}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email (Optional - for receipts)</label>
+                        <input type="email" name="email" placeholder="you@example.com">
+                    </div>
+                    <button type="submit" class="checkout-btn" id="checkoutBtn">
+                        <span class="btn-text">Pay KES ${total} with M-Pesa</span>
+                        <div class="spinner"></div>
+                    </button>
+                    <div id="paymentMessage" class="message"></div>
+                </form>
+            `;
+
+            cartContent.innerHTML = cartHTML;
+
+            // Auto-format phone number
+            const phoneInput = cartContent.querySelector('input[name="phone"]');
+            phoneInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.startsWith('0')) {
+                    value = '254' + value.substring(1);
+                } else if (value.startsWith('7') || value.startsWith('1')) {
+                    value = '254' + value;
+                }
+                e.target.value = value;
+            });
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        async function processPayment(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const btn = document.getElementById('checkoutBtn');
+            const message = document.getElementById('paymentMessage');
+            
+            const formData = {
+                name: form.name.value,
+                phone: form.phone.value,
+                email: form.email.value,
+                amount: cart.reduce((sum, item) => sum + item.totalPrice, 0),
+                services: cart.map(item => `${item.name} (${item.quantity})`).join(', ')
+            };
+
+            btn.disabled = true;
+            btn.classList.add('loading');
+            message.classList.remove('active', 'success', 'error');
+
+            try {
+                const response = await fetch('/api/payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    message.textContent = 'Payment request sent! Check your phone for M-Pesa prompt.';
+                    message.classList.add('active', 'success');
+                    
+                    // Clear cart after 3 seconds
+                    setTimeout(() => {
+                        cart = [];
+                        updateCartDisplay();
+                        form.reset();
+                    }, 3000);
+                } else {
+                    message.textContent = result.message || 'Payment failed. Please try again.';
+                    message.classList.add('active', 'error');
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                message.textContent = 'Connection error. Please check your internet and try again.';
+                message.classList.add('active', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('loading');
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('cartModal').addEventListener('click', (e) => {
+            if (e.target.id === 'cartModal') {
+                closeCart();
+            }
+        });
+    </script>
+</body>
+</html>

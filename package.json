@@ -1,0 +1,27 @@
+{
+  "name": "ngeli-cyber",
+  "version": "1.0.0",
+  "description": "Ngeli Cyber - Professional Cyber Cafe Services with M-Pesa Payment",
+  "main": "api/payment.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "cyber cafe",
+    "printing",
+    "mpesa",
+    "payhero",
+    "vercel",
+    "nairobi"
+  ],
+  "author": "Ngeli Cyber",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}
